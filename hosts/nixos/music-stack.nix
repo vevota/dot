@@ -146,6 +146,9 @@ in {
     };
 
   };
+
+  # lidarr taken down (disk/IO churn); don't start on boot. Remove this block to bring it back.
+  systemd.services."podman-lidarr".wantedBy = lib.mkForce [ ];
   # --- VirtioFS mount for melody pool ---
   boot.kernelModules = [ "virtiofs" ];
 
